@@ -73,9 +73,9 @@ export default function ProductDetailPage() {
   return (
     <div className="min-h-screen bg-zinc-50 text-zinc-900 antialiased">
       <header className="bg-white border-b sticky top-0 z-10 p-4 shadow-sm">
-        <div className="mx-auto max-w-4xl flex items-center justify-between">
-          <button onClick={() => router.push("/")} className="hover:text-[#ee4d2d] transition-colors flex items-center gap-2 text-sm font-semibold text-zinc-600"><ArrowLeft className="h-4 w-4" /> Back to Storefront</button>
-          <div className="flex items-center gap-3">
+        <div className="mx-auto max-w-4xl flex items-center justify-between gap-2">
+          <button onClick={() => router.push("/")} className="hover:text-[#ee4d2d] transition-colors flex items-center gap-1.5 text-sm font-semibold text-zinc-600"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Back to Storefront</span><span className="sm:hidden">Back</span></button>
+          <div className="flex items-center gap-2 sm:gap-3" suppressHydrationWarning>
             {user ? (
               <div className="relative group">
                 <button className="flex items-center gap-1.5 text-sm font-semibold text-zinc-600 hover:text-zinc-900">

@@ -102,37 +102,53 @@ export default function ShopeeStorefront() {
 
   return (
     <div className="min-h-screen bg-zinc-50 font-sans text-zinc-900 antialiased">
-      <header className="sticky top-0 z-40 bg-[#ee4d2d] text-white p-4 shadow-md">
-        <div className="mx-auto max-w-7xl flex items-center justify-between gap-6">
-          <Link href="/" className="text-xl font-bold tracking-wider">Shopee</Link>
-          <div className="flex flex-1 max-w-md bg-white p-1 rounded-lg">
-            <input type="text" placeholder="Search items..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full px-2 text-zinc-900 text-sm outline-none bg-transparent" />
-          </div>
-          <div className="flex items-center gap-3">
-            {user ? (
-              <div className="relative">
-                <button onClick={() => setShowAccountMenu(!showAccountMenu)} className="flex items-center gap-1.5 text-sm font-semibold hover:bg-white/10 rounded-md px-2 py-1 transition">
-                  <User className="h-4 w-4" />
-                  <span className="hidden sm:inline">{user.fullName}</span>
+      <header className="sticky top-0 z-40 bg-[#ee4d2d] text-white shadow-md">
+        <div className="mx-auto max-w-7xl p-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-4">
+              <Link href="/" className="text-xl font-bold tracking-wider">Shopee</Link>
+            <div className="sm:hidden flex items-center gap-2" suppressHydrationWarning>
+              {user ? (
+                <button onClick={() => setShowAccountMenu(!showAccountMenu)} className="p-2 hover:bg-white/10 rounded-md">
+                  <User className="h-5 w-5" />
                 </button>
-                {showAccountMenu && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-zinc-200 py-1 z-50">
-                    <Link href="/account" onClick={() => setShowAccountMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50">
-                      <User className="h-4 w-4" /> My Account
-                    </Link>
-                    <Link href="/orders" onClick={() => setShowAccountMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50">
-                      <Package className="h-4 w-4" /> My Orders
-                    </Link>
-                    <button onClick={handleLogout} className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50">
-                      <LogOut className="h-4 w-4" /> Logout
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link href="/login" className="text-sm font-semibold hover:bg-white/10 rounded-md px-3 py-1.5 transition">Login</Link>
-            )}
-            <CartButton totalItems={totalItems} onClick={() => setIsCartOpen(true)} />
+              ) : (
+                <button onClick={() => router.push("/login")} className="p-2 hover:bg-white/10 rounded-md">
+                  <User className="h-5 w-5" />
+                </button>
+              )}
+              <CartButton totalItems={totalItems} onClick={() => setIsCartOpen(true)} />
+            </div>
+            </div>
+            <div className="w-full sm:flex-1 sm:max-w-md bg-white p-1 rounded-lg">
+              <input type="text" placeholder="Search items..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full px-2 text-zinc-900 text-sm outline-none bg-transparent" />
+            </div>
+            <div className="hidden sm:flex items-center gap-2 sm:gap-3" suppressHydrationWarning>
+              {user ? (
+                <div className="relative">
+                  <button onClick={() => setShowAccountMenu(!showAccountMenu)} className="flex items-center gap-1.5 text-sm font-semibold hover:bg-white/10 rounded-md px-2 py-1 transition">
+                    <User className="h-4 w-4" />
+                    <span>{user.fullName}</span>
+                  </button>
+                  {showAccountMenu && (
+                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-zinc-200 py-1 z-50">
+                      <Link href="/account" onClick={() => setShowAccountMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50">
+                        <User className="h-4 w-4" /> My Account
+                      </Link>
+                      <Link href="/orders" onClick={() => setShowAccountMenu(false)} className="flex items-center gap-2 px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-50">
+                        <Package className="h-4 w-4" /> My Orders
+                      </Link>
+                      <button onClick={handleLogout} className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                        <LogOut className="h-4 w-4" /> Logout
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <Link href="/login" className="text-sm font-semibold hover:bg-white/10 rounded-md px-3 py-1.5 transition">Login</Link>
+              )}
+              <CartButton totalItems={totalItems} onClick={() => setIsCartOpen(true)} />
+            </div>
           </div>
         </div>
       </header>

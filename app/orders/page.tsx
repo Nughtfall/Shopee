@@ -53,14 +53,14 @@ export default function OrdersPage() {
                     </div>
                     <div className="space-y-2">
                       {order.items.map((item) => (
-                        <div key={item.id} className="flex items-center justify-between text-sm">
+                        <div key={item.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 text-sm">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-lg bg-zinc-100 overflow-hidden relative">
+                            <div className="w-10 h-10 rounded-lg bg-zinc-100 overflow-hidden relative flex-shrink-0">
                               <Image src={item.image} alt={item.title} fill className="object-cover" />
                             </div>
-                            <span className="text-zinc-700 truncate max-w-[200px]">{item.title}</span>
+                            <span className="text-zinc-700 truncate">{item.title}</span>
                           </div>
-                          <span className="text-zinc-500">x{item.quantity}</span>
+                          <span className="text-zinc-500 sm:text-right">x{item.quantity}</span>
                         </div>
                       ))}
                     </div>
