@@ -60,6 +60,11 @@ export default function ShopeeStorefront() {
   const [search, setSearch] = React.useState("")
   const [categories, setCategories] = React.useState<string[]>([])
   const [showAccountMenu, setShowAccountMenu] = React.useState(false)
+  const [isHydrated, setIsHydrated] = React.useState(false)
+
+  React.useEffect(() => {
+    setIsHydrated(true)
+  }, [])
 
   React.useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart))
@@ -108,7 +113,7 @@ export default function ShopeeStorefront() {
             <div className="flex items-center justify-between gap-4">
               <Link href="/" className="text-xl font-bold tracking-wider">Shopee</Link>
             <div className="sm:hidden flex items-center gap-2" suppressHydrationWarning>
-              {user ? (
+              {isHydrated && user ? (
                 <button onClick={() => setShowAccountMenu(!showAccountMenu)} className="p-2 hover:bg-white/10 rounded-md">
                   <User className="h-5 w-5" />
                 </button>
@@ -124,7 +129,7 @@ export default function ShopeeStorefront() {
               <input type="text" placeholder="Search items..." value={search} onChange={(e) => setSearch(e.target.value)} className="w-full px-2 text-zinc-900 text-sm outline-none bg-transparent" />
             </div>
             <div className="hidden sm:flex items-center gap-2 sm:gap-3" suppressHydrationWarning>
-              {user ? (
+              {isHydrated && user ? (
                 <div className="relative">
                   <button onClick={() => setShowAccountMenu(!showAccountMenu)} className="flex items-center gap-1.5 text-sm font-semibold hover:bg-white/10 rounded-md px-2 py-1 transition">
                     <User className="h-4 w-4" />

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { ShoppingBag, CreditCard, Truck, CheckCircle } from "lucide-react"
 import { useAuth } from "@/app/contexts/AuthContext"
@@ -22,6 +22,12 @@ interface ShippingInfo {
 export default function CheckoutPage() {
   const router = useRouter()
   const { user, addOrder } = useAuth()
+  const [isHydrated, setIsHydrated] = useState(false)
+
+  useEffect(() => {
+    setIsHydrated(true)
+  }, [])
+
   const [step, setStep] = useState<Step>("shipping")
   const [shipping, setShipping] = useState<ShippingInfo>({
     fullName: user?.fullName || "",
@@ -38,7 +44,7 @@ export default function CheckoutPage() {
   const cart = typeof window !== "undefined" ? JSON.parse(localStorage.getItem(CART_KEY) || "[]") : []
   const total = cart.reduce((sum: number, item: { price: number; quantity: number }) => sum + item.price * item.quantity, 0)
 
-  if (!user) {
+  if (!isHydrated || !user) {
     return (
       <div className="min-h-screen bg-zinc-50 flex items-center justify-center">
         <div className="text-center">

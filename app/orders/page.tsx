@@ -1,5 +1,6 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/app/contexts/AuthContext"
 import { Package } from "lucide-react"
@@ -8,8 +9,13 @@ import Image from "next/image"
 export default function OrdersPage() {
   const router = useRouter()
   const { user, orders, logout } = useAuth()
+  const [isHydrated, setIsHydrated] = useState(false)
 
-  if (!user) {
+  useEffect(() => {
+    setIsHydrated(true)
+  }, [])
+
+  if (!isHydrated || !user) {
     return (
       <div className="min-h-screen bg-zinc-50 flex items-center justify-center">
         <div className="text-center">

@@ -54,6 +54,11 @@ export default function ProductDetailPage() {
   const params = useParams()
   const router = useRouter()
   const { user, logout } = useAuth()
+  const [isHydrated, setIsHydrated] = React.useState(false)
+
+  React.useEffect(() => {
+    setIsHydrated(true)
+  }, [])
   const product = PRODUCTS.find((p) => p.id === Number(params.id))
 
   if (!product) {
@@ -76,7 +81,7 @@ export default function ProductDetailPage() {
         <div className="mx-auto max-w-4xl flex items-center justify-between gap-2">
           <button onClick={() => router.push("/")} className="hover:text-[#ee4d2d] transition-colors flex items-center gap-1.5 text-sm font-semibold text-zinc-600"><ArrowLeft className="h-4 w-4" /><span className="hidden sm:inline">Back to Storefront</span><span className="sm:hidden">Back</span></button>
           <div className="flex items-center gap-2 sm:gap-3" suppressHydrationWarning>
-            {user ? (
+            {isHydrated && user ? (
               <div className="relative group">
                 <button className="flex items-center gap-1.5 text-sm font-semibold text-zinc-600 hover:text-zinc-900">
                   <User className="h-4 w-4" />
