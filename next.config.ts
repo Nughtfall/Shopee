@@ -13,9 +13,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  turbopack: {
-    root: "C:\\Users\\victus\\Downloads\\New folder\\shopee-shoppe",
-  },
 };
 
 export default nextConfig;
